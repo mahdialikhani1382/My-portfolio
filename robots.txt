@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: 
+https://mahdialikhani1382.github.io/sitemap.xml
+
+https://your-username.github.io/sitemap.xml
