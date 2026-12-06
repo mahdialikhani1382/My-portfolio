@@ -194,8 +194,19 @@
             <button class="filter" data-f="js">JavaScript</button>
           </div>
           <div class="grid">
-            <article class="card" data-tags="html css js">
-              <div class="thumb">Guess My Number</div>
+            <article
+              class="card"
+              data-tags="html css js"
+              data-summary="The computer picks a secret number and you guess it. The game tells you whether each guess is too high or too low, and keeps your score and best result."
+              data-features="Random secret number every round|Hints after each guess|Score and high score tracking|Play again without reloading the page"
+            >
+              <div class="thumb">
+                Guess My Number<img
+                  src="assets/imag/projects/guess-my-number.svg"
+                  alt="Preview of the Guess My Number project"
+                  loading="lazy"
+                />
+              </div>
               <div class="card-body">
                 <h3>Guess My Number</h3>
                 <p>
@@ -211,11 +222,23 @@
                   <a href="https://github.com/mahdialikhani1382/guess-my-number"
                     >GitHub</a
                   >
+                  <button class="more" type="button">Details</button>
                 </div>
               </div>
             </article>
-            <article class="card" data-tags="html css js">
-              <div class="thumb">Dice Game</div>
+            <article
+              class="card"
+              data-tags="html css js"
+              data-summary="Two players take turns rolling a die. Add up points in a turn and hold to bank them, but rolling a 1 loses the turn's points. First to 100 wins."
+              data-features="Two players on one screen|Roll and hold mechanics|Winner detection at 100 points|New game button"
+            >
+              <div class="thumb">
+                Dice Game<img
+                  src="assets/imag/projects/dice-game.svg"
+                  alt="Preview of the Dice Game project"
+                  loading="lazy"
+                />
+              </div>
               <div class="card-body">
                 <h3>Dice Game</h3>
                 <p>
@@ -233,11 +256,23 @@
                     href="https://github.com/mahdialikhani1382/The-Pig-Game-Dice-Game-Number-"
                     >GitHub</a
                   >
+                  <button class="more" type="button">Details</button>
                 </div>
               </div>
             </article>
-            <article class="card" data-tags="html css js">
-              <div class="thumb">BMI Calculator</div>
+            <article
+              class="card"
+              data-tags="html css js"
+              data-summary="Enter your weight and height to get your body mass index and the category it falls into."
+              data-features="Weight and height inputs|Instant BMI calculation|Result category shown|Input validation"
+            >
+              <div class="thumb">
+                BMI Calculator<img
+                  src="assets/imag/projects/bmi-calculator.svg"
+                  alt="Preview of the BMI Calculator project"
+                  loading="lazy"
+                />
+              </div>
               <div class="card-body">
                 <h3>BMI Calculator</h3>
                 <p>
@@ -252,6 +287,7 @@
                   <a href="https://github.com/mahdialikhani1382/BMI-Calculator"
                     >GitHub</a
                   >
+                  <button class="more" type="button">Details</button>
                 </div>
               </div>
             </article>
@@ -348,6 +384,25 @@
         <p class="copy">© 2026 Mahdi Alikhani. All rights reserved.</p>
       </div>
     </footer>
+
+    <dialog id="modal" aria-labelledby="m-title">
+      <button
+        class="icon-btn m-close"
+        id="m-close"
+        type="button"
+        aria-label="Close"
+      >
+        ✕
+      </button>
+      <img id="m-img" class="m-img" alt="" />
+      <div class="m-body">
+        <h3 id="m-title"></h3>
+        <p id="m-sum"></p>
+        <ul class="feat" id="m-feat"></ul>
+        <ul class="tags" id="m-tags"></ul>
+        <div class="links" id="m-links"></div>
+      </div>
+    </dialog>
 
     <button id="top" class="top" aria-label="Back to top">↑</button>
     <script src="script.js"></script>

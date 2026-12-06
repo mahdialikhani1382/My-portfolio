@@ -9,8 +9,10 @@ const noImg = () => {
   img.parentElement.classList.add("no-img");
   img.remove();
 };
-if (img.complete && img.naturalWidth === 0) noImg();
-else img.addEventListener("error", noImg);
+if (img) {
+  if (img.complete && img.naturalWidth === 0) noImg();
+  else img.addEventListener("error", noImg);
+}
 
 /* ---------- Theme (dark / light) ---------- */
 const root = document.documentElement;
@@ -157,3 +159,114 @@ form.addEventListener("submit", (e) => {
   status.textContent = "Opening your email app to send the message.";
   form.reset();
 });
+
+/* ---------- Project showcase: preview fallback, tilt, details dialog ---------- */
+$$(".thumb img").forEach((im) => {
+  if (im.complete && im.naturalWidth === 0) im.remove();
+  else im.addEventListener("error", () => im.remove());
+});
+
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
+  cards.forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty(
+        "--ry",
+        ((e.clientX - r.left) / r.width - 0.5) * 8 + "deg",
+      );
+      card.style.setProperty(
+        "--rx",
+        -((e.clientY - r.top) / r.height - 0.5) * 8 + "deg",
+      );
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    });
+  });
+}
+
+const dlg = $("#modal");
+function openProject(card) {
+  const thumbImg = $(".thumb img", card);
+  const mImg = $("#m-img");
+  mImg.hidden = !thumbImg;
+  if (thumbImg) {
+    mImg.src = thumbImg.src;
+    mImg.alt = thumbImg.alt;
+  }
+  $("#m-title").textContent = $("h3", card).textContent;
+  $("#m-sum").textContent = card.dataset.summary || $("p", card).textContent;
+  const feat = $("#m-feat");
+  feat.replaceChildren(
+    ...(card.dataset.features || "")
+      .split("|")
+      .filter(Boolean)
+      .map((f) => {
+        const li = document.createElement("li");
+        li.textContent = f;
+        return li;
+      }),
+  );
+  feat.hidden = !feat.children.length;
+  $("#m-tags").replaceChildren(
+    ...$$(".tags li", card).map((t) => t.cloneNode(true)),
+  );
+  $("#m-links").replaceChildren(
+    ...$$(".links a", card).map((a) => {
+      const link = document.createElement("a");
+      link.href = a.href;
+      link.textContent = a.textContent.trim();
+      link.target = "_blank";
+      link.rel = "noopener";
+      return link;
+    }),
+  );
+  dlg.showModal();
+}
+cards.forEach((card) =>
+  card.addEventListener("click", (e) => {
+    if (!e.target.closest("a")) openProject(card);
+  }),
+);
+$("#m-close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (e) => {
+  if (e.target === dlg) dlg.close();
+});
+
+/* ---------- Scroll animations ---------- */
+if (!reduce && "IntersectionObserver" in window) {
+  const items = $$(
+    ".sec .wrap > h2, .about > *, .skill-groups h3, .chips li, .filters, .card, .timeline li, .contact > *",
+  );
+  items.forEach((el) => {
+    el.classList.add("reveal");
+    const i = [...el.parentElement.children].indexOf(el);
+    el.style.setProperty("--d", Math.min(i, 6) * 70 + "ms");
+  });
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      }),
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+  );
+  items.forEach((el) => io.observe(el));
+
+  // Replay the entrance when the project filter changes
+  filters.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      cards
+        .filter((c) => !c.classList.contains("hide"))
+        .forEach((c, i) => {
+          c.style.setProperty("--d", i * 70 + "ms");
+          c.classList.remove("in");
+          void c.offsetWidth;
+          c.classList.add("in");
+        });
+    }),
+  );
+}
